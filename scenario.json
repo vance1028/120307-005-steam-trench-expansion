@@ -1,0 +1,89 @@
+{
+  "mounts": [
+    { "id": "J1", "epoch": "a", "travel": [-4, 7] },
+    { "id": "J1", "epoch": "b", "travel": [-4, 7] },
+    { "id": "J2", "epoch": "a", "travel": [-4, 7] },
+    { "id": "J3", "epoch": "a", "travel": [-4, 7] },
+    { "id": "J5", "epoch": "a", "travel": [-6, 6] }
+  ],
+  "gauges": [
+    { "id": "oldJ1-1", "unit": "old", "joint": "J1", "epoch": "a", "at": 1, "phase": "warming", "shell": 36, "delta": 0, "zeroSpan": [-1, 2] },
+    { "id": "oldJ1-2", "unit": "old", "joint": "J1", "epoch": "a", "at": 2, "phase": "warming", "shell": 38, "delta": 6, "zeroSpan": [-1, 1] },
+    { "id": "oldJ1-3", "unit": "old", "joint": "J1", "epoch": "a", "at": 3, "phase": "cooling", "shell": 39, "delta": 6, "zeroSpan": [-1, 1] },
+    { "id": "oldJ1-4", "unit": "old", "joint": "J1", "epoch": "a", "at": 4, "phase": "cooling", "shell": 37, "delta": 1, "zeroSpan": [-1, 1] },
+    { "id": "newJ1-1", "unit": "new", "joint": "J1", "epoch": "b", "at": 5, "phase": "warming", "pipe": 62, "offset": 2, "datum": 0 },
+    { "id": "newJ1-2", "unit": "new", "joint": "J1", "epoch": "b", "at": 6, "phase": "warming", "pipe": 66, "offset": 4, "datum": 0 },
+    { "id": "newJ1-3", "unit": "new", "joint": "J1", "epoch": "b", "at": 7, "phase": "steady", "pipe": 80, "offset": 7, "datum": 0 },
+    { "id": "newJ1-4", "unit": "new", "joint": "J1", "epoch": "b", "at": 8, "phase": "steady", "pipe": 80, "offset": 7, "datum": 0 },
+    { "id": "newJ1-5", "unit": "new", "joint": "J1", "epoch": "b", "at": 9, "phase": "cooling", "pipe": 64, "offset": 5, "datum": 0 },
+    { "id": "newJ1-6", "unit": "new", "joint": "J1", "epoch": "b", "at": 10, "phase": "cooling", "pipe": 62, "offset": 3, "datum": 0 },
+    { "id": "newJ2-1", "unit": "new", "joint": "J2", "epoch": "a", "at": 11, "phase": "warming", "pipe": 62, "offset": 2, "datum": 0, "gap": true },
+    { "id": "newJ2-2", "unit": "new", "joint": "J2", "epoch": "a", "at": 13, "phase": "warming", "pipe": 74, "offset": 6, "datum": 0 },
+    { "id": "newJ2-3", "unit": "new", "joint": "J2", "epoch": "a", "at": 14, "phase": "cooling", "pipe": 68, "offset": 6, "datum": 0 },
+    { "id": "newJ2-4", "unit": "new", "joint": "J2", "epoch": "a", "at": 15, "phase": "cooling", "pipe": 63, "offset": 2, "datum": 0 },
+    { "id": "oldJ3-1", "unit": "old", "joint": "J3", "epoch": "a", "at": 16, "phase": "warming", "shell": 36, "delta": 0, "zeroSpan": [-1, 2] },
+    { "id": "oldJ3-2", "unit": "old", "joint": "J3", "epoch": "a", "at": 17, "phase": "warming", "shell": 38, "delta": 6, "zeroSpan": [-1, 1] },
+    { "id": "oldJ3-3", "unit": "old", "joint": "J3", "epoch": "a", "at": 18, "phase": "cooling", "shell": 39, "delta": 6, "zeroSpan": [-1, 1] },
+    { "id": "oldJ3-4", "unit": "old", "joint": "J3", "epoch": "a", "at": 19, "phase": "cooling", "shell": 37, "delta": 1, "zeroSpan": [-1, 1] },
+    { "id": "newJ5-1", "unit": "new", "joint": "J5", "epoch": "a", "at": 20, "phase": "warming", "pipe": 61, "offset": 1, "datum": 0 },
+    { "id": "newJ5-2", "unit": "new", "joint": "J5", "epoch": "a", "at": 21, "phase": "warming", "pipe": 64, "offset": 3, "datum": 0 },
+    { "id": "newJ5-3", "unit": "new", "joint": "J5", "epoch": "a", "at": 22, "phase": "steady", "pipe": 75, "offset": 4, "datum": 0 },
+    { "id": "newJ5-4", "unit": "new", "joint": "J5", "epoch": "a", "at": 23, "phase": "steady", "pipe": 76, "offset": 4, "datum": 0 },
+    { "id": "newJ5-5", "unit": "new", "joint": "J5", "epoch": "a", "at": 24, "phase": "cooling", "pipe": 63, "offset": 3, "datum": 0 },
+    { "id": "newJ5-6", "unit": "new", "joint": "J5", "epoch": "a", "at": 25, "phase": "cooling", "pipe": 61, "offset": 1, "datum": 0 }
+  ],
+  "caps": [
+    {
+      "id": "C1",
+      "joints": ["J1", "J2"],
+      "segments": [
+        { "id": "C1-S1", "joints": ["J1"] },
+        { "id": "C1-S2", "joints": ["J2"] }
+      ]
+    },
+    {
+      "id": "C2",
+      "joints": ["J3", "J5"],
+      "segments": [
+        { "id": "C2-S3", "joints": ["J3"] },
+        { "id": "C2-S4", "joints": ["J5"] }
+      ]
+    }
+  ],
+  "handoff": [
+    { "id": "h1", "kind": "closure-request", "cap": "C1", "at": 26, "crew": "repair" },
+    { "id": "h2", "kind": "closure-completed", "cap": "C1", "at": 27, "crew": "repair", "result": "closed" },
+    { "id": "h3", "kind": "closure-request", "cap": "C2", "at": 28, "crew": "repair" },
+    { "id": "h4", "kind": "closure-completed", "cap": "C2", "at": 29, "crew": "repair", "result": "closed" },
+    { "id": "h5", "kind": "lift-request", "cap": "C2", "at": 40, "crew": "repair" },
+    { "id": "h6", "kind": "lift-completed", "cap": "C2", "at": 41, "crew": "repair", "result": "lifted" },
+    { "id": "h7", "kind": "return-request", "cap": "C2", "at": 42, "crew": "road" },
+    { "id": "h8", "kind": "return-completed", "cap": "C2", "at": 43, "crew": "road", "result": "returned" }
+  ],
+  "field": [
+    { "id": "f0", "cap": "C2", "kind": "inspection-request", "joint": "J3", "segment": "C2-S3", "at": 30, "crew": "repair" },
+    { "id": "f1", "cap": "C2", "kind": "inspection-completed", "joint": "J3", "segment": "C2-S3", "at": 31, "crew": "repair", "source": "oldJ3-1", "requestId": "f0" },
+    { "id": "f2", "cap": "C2", "kind": "handed-to-road", "segment": "C2-S4", "at": 32, "crew": "repair", "result": "handed", "source": "newJ5-1" },
+    { "id": "f3", "cap": "C2", "kind": "handoff-request", "segment": "C2-S3", "at": 34, "crew": "road" },
+    { "id": "f4", "cap": "C2", "kind": "handoff-completed", "segment": "C2-S3", "at": 36, "crew": "road", "result": "handed", "source": "f1", "requestId": "f3" },
+    { "id": "f5", "cap": "C1", "kind": "inspection-request", "joint": "J1", "segment": "C1-S1", "at": 37, "crew": "repair" }
+  ],
+  "coupling": [
+    { "a": "J3", "b": "J5", "note": "C2 盖板下相邻段伸缩节机械联动，读数需两侧同时覆盖" }
+  ],
+  "corrections": [
+    { "id": "x1", "kind": "zero-error", "joint": "J3", "epoch": "a", "at": 38, "shift": 2 },
+    { "id": "x2", "kind": "end-position", "joint": "J3", "epoch": "a", "at": 39, "endPosition": 8.2 }
+  ],
+  "thermal": [
+    { "joint": "J1", "epoch": "a", "minimumPipe": 60, "phases": ["warming", "cooling"], "maxStep": 8 },
+    { "joint": "J1", "epoch": "b", "minimumPipe": 60, "phases": ["warming", "steady", "cooling"] },
+    { "joint": "J2", "epoch": "a", "minimumPipe": 60, "phases": ["warming", "cooling"] },
+    { "joint": "J3", "epoch": "a", "minimumPipe": 60, "phases": ["warming", "cooling"], "maxStep": 8 },
+    { "joint": "J5", "epoch": "a", "minimumPipe": 60, "phases": ["warming", "steady", "cooling"] }
+  ],
+  "calibration": [
+    { "joint": "J1", "epoch": "a", "source": "shell", "shell": [30, 40], "pipe": [60, 72] },
+    { "joint": "J3", "epoch": "a", "source": "shell", "shell": [30, 40], "pipe": [60, 72] }
+  ]
+}

@@ -1,18 +1,66 @@
 # 供热沟伸缩节热态检验与分段盖板移交
 
-## 现场口径
+换过一段供热管后，要确认伸缩节在升温和冷却时留够移动行程，才能撤掉施工通道、
+移交盖板。维护员在沟里看得到机械端位；旧传感器只报相对位移和外壳温度，新端能报
+定位基准和实测管温。本项目只读现有资料、做接入与分段移交，不控制供热。
 
-mounts 的 install 给接头安装代次与允许行程。gauges 的 shell、pipe 对应温度读法，zeroSpan 是来件中相对测量的零点范围。caps 列需要一起可查的接口。handoff 的 closed 是确已盖，reopened 是现场恢复可接近。
+## 资料口径（`scenario.json`）
 
-thermal 给各安装代需要观察的温度阶段及位移合成上限。壳温只有经 calibration 的实际交叠范围才能用于管温阶段，合成窗口外保留未知。已闭合的盖板重新开启后单独核验相邻接口。
+- `mounts`：`id` + `epoch` 给安装代次与允许行程 `travel`。同编号重装就是新 `epoch`。
+- `gauges`：`unit: "old"` 报 `delta`（相对位移）与 `shell`（壳温），另有零点范围
+  `zeroSpan`；`unit: "new"` 报 `offset`（已换算位移）、`pipe`（实测管温）与 `datum`
+  （定位基准）。`phase` 标注升温/稳态/冷却；`gap: true` 表示该条确认漏读。
+- `thermal`：每个安装代次必测的 `phases`、管温下限 `minimumPipe`、相邻读数跨度上限
+  `maxStep`。
+- `calibration`：旧传感器壳温 → 管温的交叠区间 `shell` / `pipe`。
+- `caps`：盖板 `joints`，可带 `segments`（分段接收的最小单元）。
+- `handoff` / `field`：各端来件。`kind` 分申请与完成两类（`*-request` 与
+  `*-completed` / `handed-to-road`）；吊开用 `lift-*`，返交用 `return-*`。`source`
+  记录移交依据（可以是设备读数编号或一条查验完成单）；`requestId` 显式配对申请。
+- `coupling`：相邻段约束联动；一侧读数不足以覆盖两侧时，另一侧盖板保持可开。
+- `corrections`：后续发现的 `zero-error`（`delta`/`shift`/`zeroSpan`）、`end-position`
+  （`endPosition`）、`datum-error`（新端基准修正）。
+
+## 判断规则
+
+1. **同编号重装不拼接**：一条观察串只含同一 `epoch`、同一类传感器；完整热循环必须
+   在一串内从升温走到冷却。旧零点与新基准各自成串，取最好的一串作依据。
+2. **旧传感器只给区间**：实际位移落在 `delta + zeroSpan` 内；壳温只有落在 `calibration`
+   交叠区间内才能折算管温，且只能取标定给出的整段区间——整段都高于下限才算通过，
+   跨下限就保留“可能达到但无法确认”。
+3. **漏点**：某必测阶段两端读数齐全且方向单调时，缺的中间点不会越出端点包络，记为
+   `bounded-proven`，可作独立分段证实，但仍不算完整热循环；任一必测阶段只有单点或
+   非单调则该接头不可证。`gap` 标记本身不影响包络，只说明“观察不全”。
+4. **分段移交**：申请与完成是两条记录，不合并。共享盖板下仍有待检查或需重开的分段
+   时，任何施工队都不能只看已通过的一项锁整块盖板，只能接收已通过且无待检查接口的
+   分段；`bounded-proven` 段可单独接收。
+5. **后续更正**：已移交盖板保留原查验依据与读数来源；更正使某接口失效后，只把该接口
+   所在分段标为 `reopen-required`，同盖板其余分段和相邻盖板可继续铺装。
 
 ## 本地终端
 
-使用 Node.js 24 及 npm，现场资料为合成数据。启动时输出本地端口 port。每个终端可使用单独的 JSON 资料文件。第二个参数可指定本机端口。
+使用 Node.js 24 与 npm，资料为合成数据。启动时输出本地端口 `port`。
 
-    node tools/local-site.mjs inputs.json
+    node tools/local-site.mjs scenario.json
     npm test
 
-GET /observations 按 stream 指定资料中顶层数组，cursor 为已读取条数，size 为页长（1 至 100）。响应包含原 records、下一游标 next 与 complete。游标仅反映传输位置，同一游标重复读取不会推进任何设备动作。
+接口（第二个参数可指定本机端口，默认 0 由系统分配）：
 
-POST /receipt 接收含 id、payload 的 JSON，先把收到的对象输出到终端，再以 HTTP 202 回同 id 的 received。该回执仅证明字节已收到，真实现场与业务进度分别由各端资料给出。
+- `GET /observations?stream=<顶层数组>&cursor=<已读条数>&size=<1..100>`：分页原样返回
+  记录，附 `next` 与 `complete`。游标只表示传输位置，重复读取不推进任何动作。
+- `POST /receipt`：收 `{id, payload}`，先向终端打印收到的对象，再回 `202`
+  `{id, kind: "received"}`。回执只证明字节收到，不代表业务或现场进度。
+- `POST /journal`：把维修班/各端来件正式入账（只追加）。实做结果写入 `handoff` 或
+  `field`；重复 `id` 拒绝（409）。申请不会自动生成对应完成。
+- `GET /audit`：返回 `snapshot`（每块盖板的实物状态、锁定许可、待办申请、保留依据、
+  重开/续铺分段）、`plan`（下一次局部复铺计划，含受约束联动保持可开的盖板）与完整
+  `ledger`。
+- `GET /assess`：返回各安装代次的行程与热循环判定、观察串、更正影响。
+- `GET /lock?cap=<盖板>[&crew=<施工队>][&segment=<分段>]`：判定能否锁盖/接收分段；
+  共享盖板未通过分段保持 `segmentsHeld`，约束联动列在 `maintenanceHold`。
+
+## 测试
+
+`npm test` 覆盖：漏点与单调包络、零点独立更正、同编号重装分串、壳温越界保留未知、
+申请/完成分账、吊开与返交现场结果、共享盖板锁盖、约束联动可开范围、已移交依据与
+分段重开/续铺、来件入账只追加，以及终端读流、回执与台账的端到端联调。
