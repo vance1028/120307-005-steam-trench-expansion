@@ -1,0 +1,12 @@
+{
+  "name": "steam-trench-expansion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

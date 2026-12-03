@@ -1,0 +1,151 @@
+{
+  "mounts": [
+    {
+      "id": "J1",
+      "epoch": "a",
+      "travel": [
+        -4,
+        7
+      ]
+    },
+    {
+      "id": "J1",
+      "epoch": "b",
+      "travel": [
+        -4,
+        7
+      ]
+    },
+    {
+      "id": "J2",
+      "epoch": "a",
+      "travel": [
+        -3,
+        9
+      ]
+    }
+  ],
+  "gauges": [
+    {
+      "id": "t1",
+      "unit": "old",
+      "joint": "J1",
+      "epoch": "a",
+      "shell": 35,
+      "delta": 6,
+      "zeroSpan": [
+        -1,
+        2
+      ]
+    },
+    {
+      "id": "t2",
+      "unit": "new",
+      "joint": "J1",
+      "epoch": "b",
+      "pipe": 64,
+      "offset": 2
+    },
+    {
+      "id": "t3",
+      "unit": "new",
+      "joint": "J2",
+      "epoch": "a",
+      "pipe": 64,
+      "offset": 5
+    }
+  ],
+  "caps": [
+    {
+      "id": "C1",
+      "joints": [
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "id": "C2",
+      "joints": [
+        "J2"
+      ]
+    }
+  ],
+  "handoff": [
+    {
+      "id": "s1",
+      "kind": "closed",
+      "cap": "C2",
+      "source": "t3"
+    },
+    {
+      "id": "s2",
+      "kind": "request",
+      "cap": "C1"
+    },
+    {
+      "id": "s3",
+      "kind": "reopened",
+      "cap": "C2",
+      "at": 19
+    }
+  ],
+  "thermal": [
+    {
+      "joint": "J1",
+      "epoch": "a",
+      "minimumPipe": 60,
+      "phases": [
+        "warming",
+        "steady",
+        "cooling"
+      ]
+    },
+    {
+      "joint": "J1",
+      "epoch": "b",
+      "minimumPipe": 60,
+      "phases": [
+        "warming",
+        "steady",
+        "cooling"
+      ]
+    },
+    {
+      "joint": "J2",
+      "epoch": "a",
+      "minimumPipe": 60,
+      "phases": [
+        "steady"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "joint": "J1",
+      "epoch": "a",
+      "source": "shell",
+      "shell": [
+        30,
+        40
+      ],
+      "pipe": [
+        54,
+        66
+      ]
+    }
+  ],
+  "field": [
+    {
+      "id": "e1",
+      "cap": "C1",
+      "kind": "inspect-request",
+      "joint": "J1"
+    },
+    {
+      "id": "e2",
+      "cap": "C2",
+      "kind": "handed-to-road",
+      "at": 14
+    }
+  ]
+}
